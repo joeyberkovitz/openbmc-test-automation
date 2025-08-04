@@ -389,7 +389,9 @@ Verify User Password Expired Using Redfish
     # username        The username to be used to login to the BMC.
     # password        The password to be used to login to the BMC.
 
-    Redfish.Login  ${username}  ${password}
+    ${login_resp}=  Redfish.Login  ${username}  ${password}
+    Should Contain  ${login_resp.dict["@Message.ExtendedInfo"][0]["MessageId"]}  "PasswordChangeRequired"
+
     ${resp}=  Redfish.Get  /redfish/v1/AccountService/Accounts/${username}
     Should Be Equal  ${resp.dict["PasswordChangeRequired"]}  ${expected_result}
 

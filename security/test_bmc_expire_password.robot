@@ -111,8 +111,9 @@ Verify Error While Creating User With Expired Password
     Redfish.Login
     ${payload}=  Create Dictionary
     ...  UserName=admin_user  Password=TestPwd123  RoleId=Administrator  Enabled=${True}
-    Redfish.Post  /redfish/v1/AccountService/Accounts/  body=&{payload}
+    ${resp}=  Redfish.Post  /redfish/v1/AccountService/Accounts/  body=&{payload}
     ...  valid_status_codes=[${HTTP_FORBIDDEN}]
+    Should Contain  ${resp.dict["error"]["@Message.ExtendedInfo"][0]["MessageId"]}  "PasswordChangeRequired"
 
 
 Expire And Change Root Password Via GUI
